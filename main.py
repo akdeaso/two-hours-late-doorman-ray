@@ -21,6 +21,8 @@ MAX_WORDS = 25
 def validate(text):
     if not text.strip():
         raise ValueError("entry must not be empty")
+    if text != text.strip() or "  " in text:
+        raise ValueError("entry must have no stray whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
